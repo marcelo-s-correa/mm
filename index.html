@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1e3a8a">
+  <title>Para Maria Clara 💙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fredoka:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💙</text></svg>">
+</head>
+<body class="bg-slate-950 text-white font-sans antialiased overflow-hidden">
+
+  <!-- Fundo decorativo (aparece só no PC) -->
+  <div class="fixed inset-0 bg-gradient-to-br from-blue-950 via-slate-950 to-blue-900"></div>
+
+  <!-- Moldura "celular": ocupa tudo no mobile, ~420px no PC -->
+  <main id="app" class="relative mx-auto h-[100dvh] w-full max-w-[430px] overflow-hidden bg-blue-950 shadow-2xl md:my-0">
+
+    <canvas id="hearts" class="pointer-events-none absolute inset-0 z-[35] h-full w-full"></canvas>
+
+    <!-- 1. Senha -->
+    <section id="gate" class="screen active z-30 bg-gradient-to-b from-blue-900 to-blue-950">
+      <div class="text-6xl animate-pulse">🔒</div>
+      <h1 class="mt-4 font-hand text-4xl">Só pra você, Maria Clara</h1>
+      <p class="mt-2 text-sm text-blue-200">Digite a palavrinha secreta</p>
+      <form id="gate-form" class="mt-6 flex w-full max-w-xs flex-col gap-3">
+        <input id="gate-input" type="password" autocomplete="off" autocapitalize="none"
+               class="w-full rounded-2xl border border-white/30 bg-white/10 px-4 py-3 text-center text-lg outline-none focus:border-yellow-300"
+               placeholder="••••••">
+        <button class="btn">Entrar 💙</button>
+        <p id="gate-error" class="h-5 text-sm text-pink-300"></p>
+      </form>
+    </section>
+
+    <!-- 2. Toque para começar -->
+    <section id="start" class="screen z-30 bg-gradient-to-b from-blue-800 to-blue-950">
+      <img src="assets/img/sticker.webp" alt="Marcelo e Maria Clara em desenho" class="w-64 animate-float drop-shadow-xl">
+      <h2 class="mt-6 font-hand text-4xl">Maria Clara, preparei algo pra você 💌</h2>
+      <button id="start-btn" class="btn mt-8 text-xl">Toque para começar</button>
+    </section>
+
+    <!-- 3. Stories -->
+    <section id="stage" class="screen z-20">
+      <div id="bars" class="absolute left-3 right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-40 flex gap-1"></div>
+      <div id="slides" class="absolute inset-0"></div>
+      <button id="music-btn" class="absolute right-3 top-[calc(max(0.75rem,env(safe-area-inset-top))+1.25rem)] z-40 hidden h-12 w-12 rounded-full bg-black/30 text-xl backdrop-blur" aria-label="Música">🎵</button>
+      <p id="hint" class="pointer-events-none absolute bottom-3 left-0 right-0 z-40 text-center text-xs text-white/50">toque nos lados ou deslize</p>
+    </section>
+  </main>
+
+  <script src="js/slides.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
